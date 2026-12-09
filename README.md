@@ -1,4 +1,4 @@
-# PetShop — Next.js 16
+# PetShop Feliz Aula — Next.js 16
 
 Site institucional de pet shop construído com Next.js 16 (App Router), TypeScript, Tailwind CSS 4 e Turbopack.
 
@@ -24,7 +24,7 @@ Aplicação frontend estática (SSR/SSG via App Router) sem banco de dados, sem 
 src/
   app/
     layout.tsx   # Layout raiz (metadados, fontes Geist)
-    page.tsx     # Página inicial (/) — PetShop
+    page.tsx     # Página inicial (/) — PetShop Feliz Aula
     globals.css  # Estilos globais (Tailwind CSS 4)
     favicon.ico
 public/          # Arquivos estáticos (ícones, imagens)
