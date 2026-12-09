@@ -1,10 +1,12 @@
-const input = JSON.parse(require('fs').readFileSync(0, 'utf8'))
+import { readFileSync } from "node:fs";
 
-if (input.stop_hook_active) process.exit(0)
+const input = JSON.parse(readFileSync(0, "utf8"));
+
+if (input.stop_hook_active) process.exit(0);
 
 console.log(JSON.stringify({
-  decision: 'block',
-  reason: 'Revise o que foi feito e confirme se tudo está correto antes de finalizar.'
-}))
+  decision: "block",
+  reason: "Revise o que foi feito e confirme se tudo está correto antes de finalizar.",
+}));
 
-process.exit(0)
+process.exit(0);
