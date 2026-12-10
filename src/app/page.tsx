@@ -1,4 +1,8 @@
 import Link from "next/link";
+import Testimonials from "@/components/testimonials/Testimonials";
+import ContactInfo from "@/components/contact/ContactInfo";
+import ContactForm from "@/components/contact/ContactForm";
+import { submitContact } from "@/components/contact/actions";
 
 const services = [
   {
@@ -155,38 +159,26 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="depoimentos" className="py-20 px-4 sm:px-6 lg:px-8 bg-background/50">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold tracking-tight">O que dizem os tutores</h2>
-          </div>
-          <ul className="space-y-8">
-            {testimonials.map((t) => (
-              <li key={t.name} className="p-6 rounded-xl border bg-background">
-                <p className="text-lg leading-relaxed text-foreground/90">
-                  &ldquo;{t.text}&rdquo;
-                </p>
-                <p className="mt-4 text-sm font-medium">— {t.name}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Testimonials testimonials={testimonials} />
 
       <footer id="contato" className="mt-auto py-12 px-4 sm:px-6 lg:px-8 border-t">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-sm">
-          <div className="flex items-center gap-2">
-            <span className="text-xl">🐾</span>
-            <span className="font-semibold tracking-tight">PetShop Feliz Aula</span>
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-6">
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🐾</span>
+              <span className="font-semibold tracking-tight">PetShop Feliz Aula</span>
+            </div>
+            <p className="text-sm text-foreground/60 text-center md:text-left">
+              Atendimento todos os dias. Agende banho e tosa ou consulta
+              veterinária pelo WhatsApp.
+            </p>
+            <ContactInfo
+              phone="(11) 99999-0000"
+              email="contato@petshopfelizaula.com.br"
+              hours="Todos os dias, 8h às 20h"
+            />
           </div>
-          <p className="text-foreground/60">
-            Atendimento todos os dias. Agende banho e tosa ou consulta
-            veterinária pelo WhatsApp.
-          </p>
-          <div className="flex items-center gap-4 text-foreground/60">
-            <span>📞 (11) 99999-0000</span>
-            <span>✉️ contato@petshopfelizaula.com.br</span>
-          </div>
+          <ContactForm action={submitContact} />
         </div>
       </footer>
     </div>
